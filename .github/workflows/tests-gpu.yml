@@ -52,10 +52,9 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install OpenFF stack
+      - name: Install OpenFE stack
         run: |
-          pip install openff-toolkit openmm[cuda12] open-free-energy[viz] \
-          --index-url https://test.pypi.org/simple/ \
+          pip install openff-toolkit openmm[cuda12] openfe-pypi[viz]@git+https://github.com/mikemhenry/openfe.git@feat/add-testpypi-keep-ambertools \
           --extra-index-url https://pypi.org/simple
 
       - name: Run test.py
