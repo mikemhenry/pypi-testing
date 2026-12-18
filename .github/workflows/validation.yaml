@@ -1,6 +1,7 @@
 name: Validate OpenFE installed via pip
 on:
-  # TODO CRON
+  schedule:
+    - cron: '0 0 * * 0'
   workflow_dispatch:
 
 env:
@@ -32,7 +33,7 @@ jobs:
           aws_home_dir: /home/ubuntu
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
-  self-hosted-test:
+  openfe-rbfe-test:
     runs-on: ${{ fromJSON(needs.start-aws-runner.outputs.instances) }} # This ensures that you only run on the instances you just provisioned
     needs:
       - start-aws-runner
@@ -55,13 +56,13 @@ jobs:
 
       - name: Install OpenFF stack
         run: |
-          pip install openfe-pypi openmm[cuda12] \
-          --extra-index-url https://pypi.omsf.io/simple/ --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install --extra-index-url https://pypi.omsf.io/simple/ openfe-pypi openmm[cuda12]
 
       - name: Check Openmm
         run: python -m openmm.testInstallation
 
-      - name: Run test.py
+      - name: Run rbfe.py
         run: python rbfe.py
 
   stop-aws-runner:
@@ -71,7 +72,7 @@ jobs:
         contents: read
     needs:
       - start-aws-runner
-      - self-hosted-test
+      - openfe-rbfe-test
     if: ${{ always() }}
     steps:
       - name: Configure AWS credentials
@@ -86,7 +87,7 @@ jobs:
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
   notify_failure:
-    needs: [self-hosted-test]
+    needs: [openfe-rbfe-test]
     runs-on: ubuntu-latest
     permissions:
       contents: read
