@@ -1,7 +1,8 @@
 # OpenFE RBFE validation
 
-This repository tests a relative binding free energy (RBFE) workflow with OpenFE
-and partial charges assigned by OpenFF NAGL.
+[![Validate OpenFE installed via pip](https://github.com/mikemhenry/pypi-testing/actions/workflows/validation.yaml/badge.svg)](https://github.com/mikemhenry/pypi-testing/actions/workflows/validation.yaml)
+
+This repository tests a relative binding free energy (RBFE) workflow with OpenFE and partial charges assigned by OpenFF NAGL.
 
 **Install [`openfe-pypi`](https://pypi.org/project/openfe-pypi/) and use
 `import openfe` in Python.** 
