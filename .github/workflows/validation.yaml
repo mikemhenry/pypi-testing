@@ -1,6 +1,7 @@
 name: Validate OpenFE installed via pip
 on:
-  # TODO CRON
+  schedule:
+    - cron: '0 0 * * 0'
   workflow_dispatch:
 
 env:
